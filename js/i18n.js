@@ -136,6 +136,8 @@ const finalParagraphsID = [
   "tapi aku senang bisa kenal kamu. Dan sejujurnya, perasaanku sekarang rasanya udah lebih dari sekadar pengin jadi teman ngobrolmu.",
   "aku masih pengin kenal kamu lebih jauh, bikin lebih banyak cerita bareng, dan lihat hubungan ini bisa tumbuh ke mana. Bukan cuma lewat chat, tapi juga lewat hal-hal kecil yang bisa kita lakuin bareng, meskipun untuk sekarang masih dari tempat masing-masing.",
 ];
+const poemEN = `if distance had a softer name,\nperhaps it'd be the space\nbetween the things i wish to do\nand the things i get to do today.\n\ni'd bring you coffee on a quiet morning,\nwalk beside you without a destination,\nand ask if you'd like to stay a little longer.\n\nbut for now, i find you through a screen,\nthrough laughter, songs, and little conversations,\nand somehow, even here,\nyou've become a part of my days\nthat i'd like to keep.`;
+const letterEN = `yayaa,\n\ni think i've been wanting to put some of these thoughts into words for a while, and i figured christmas would be a nice little excuse to do so.\n\ni know we haven't met each other in person yet, and there's still a lot of things we haven't gotten to experience together. sometimes, i wish things were a little different, where i could take you somewhere, sit beside you, share a meal, or simply spend an afternoon together without a screen between us.\n\nand honestly, i wish i could give you some of those moments already.\n\nbut i don't want us to feel like there's nothing meaningful we can do in the meantime. i still want to share moments with you, even if they look a little different for now.\n\nwe could have movie nights, play games, make little virtual dates out of our evenings, listen to music together, or just talk about the most random things imaginable. maybe even do things we've never tried before, just for the fun of it.\n\ni don't want everything to be about texting, either. i'd like us to have things to look forward to, little experiences that we can share, and memories that we can make even from where we are right now.\n\ni know there's still so much we don't know about each other, and i think that's part of what makes getting to know you exciting. there's still so much room for us to learn, grow, and discover, if we both want to.\n\nand i guess that's what i've been hoping for. not something perfect, not something that has to happen all at once, but something genuine that we can build together.\n\nsomething that feels like us.`;
 let currentLang = "en";
 const SKIP_TRANSLATE =
   ".lang-switch,.snow,.grain,.nav,.music-toggle,.record,.gift";
@@ -173,18 +175,15 @@ function setLanguage(lang) {
       : orig;
   }
   updateNavLabels();
+  renderLongTexts(lang);
+}
+
+/* poem, letter and final paragraphs live in JS only, so both languages keep their paragraph breaks */
+function renderLongTexts(lang) {
   const poem = document.querySelector(".poem"),
     letter = document.querySelector(".letter");
-  if (poem)
-    poem.textContent =
-      lang === "id"
-        ? poemID
-        : `if distance had a softer name,\nperhaps it'd be the space\nbetween the things i wish to do\nand the things i get to do today.\n\ni'd bring you coffee on a quiet morning,\nwalk beside you without a destination,\nand ask if you'd like to stay a little longer.\n\nbut for now, i find you through a screen,\nthrough laughter, songs, and little conversations,\nand somehow, even here,\nyou've become a part of my days\nthat i'd like to keep.`;
-  if (letter)
-    letter.textContent =
-      lang === "id"
-        ? letterID
-        : `yayaa,\n\ni think i've been wanting to put some of these thoughts into words for a while, and i figured christmas would be a nice little excuse to do so.\n\ni know we haven't met each other in person yet, and there's still a lot of things we haven't gotten to experience together. sometimes, i wish things were a little different, where i could take you somewhere, sit beside you, share a meal, or simply spend an afternoon together without a screen between us.\n\nand honestly, i wish i could give you some of those moments already.\n\nbut i don't want us to feel like there's nothing meaningful we can do in the meantime. i still want to share moments with you, even if they look a little different for now.\n\nwe could have movie nights, play games, make little virtual dates out of our evenings, listen to music together, or just talk about the most random things imaginable. maybe even do things we've never tried before, just for the fun of it.\n\ni don't want everything to be about texting, either. i'd like us to have things to look forward to, little experiences that we can share, and memories that we can make even from where we are right now.\n\ni know there's still so much we don't know about each other, and i think that's part of what makes getting to know you exciting. there's still so much room for us to learn, grow, and discover, if we both want to.\n\nand i guess that's what i've been hoping for. not something perfect, not something that has to happen all at once, but something genuine that we can build together.\n\nsomething that feels like us.`;
+  if (poem) poem.textContent = lang === "id" ? poemID : poemEN;
+  if (letter) letter.textContent = lang === "id" ? letterID : letterEN;
   const finalCard = document.querySelector("#s7 .card");
   if (finalCard) {
     const ps = finalCard.querySelectorAll("p");
@@ -202,9 +201,11 @@ function setLanguage(lang) {
     }
   }
 }
+
 document
   .getElementById("lang-en")
   .addEventListener("click", () => setLanguage("en"));
 document
   .getElementById("lang-id")
   .addEventListener("click", () => setLanguage("id"));
+renderLongTexts("en");
