@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#c9dbe4" />
+    <title>A little Christmas gift</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="snow" id="snow"></div>
+    <div class="lang-switch" role="group" aria-label="Choose language">
+      <button type="button" id="lang-en" class="active" aria-pressed="true">
+        EN</button
+      ><button type="button" id="lang-id" aria-pressed="false">ID</button>
+    </div>
+    <div class="grain"></div>
+    <button
+      type="button"
+      class="music-toggle hidden"
+      id="musicBtn"
+      aria-label="Music on/off"
+      aria-pressed="false"
+    >
+      ♪
+    </button>
+    <div class="progress" id="progress"></div>
+    <div class="gift-reveal" id="giftReveal" aria-hidden="true">
+      <canvas class="pop-canvas" id="popCanvas"></canvas>
+      <div class="gift-reveal-inner">
+        <div class="reveal-stage" aria-hidden="true">
+          <div class="box3d" id="box3d">
+            <div class="box-in"></div>
+            <div class="box-glow"></div>
+            <div class="bq" id="bq"></div>
+            <div class="box-front"></div>
+            <div class="fx">
+              <span class="spark">✦</span><span class="spark">✧</span
+              ><span class="spark">✦</span><span class="spark">✧</span
+              ><span class="spark">✦</span><i class="pop-ring" id="popRing"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <section class="screen active" id="s0">
+      <div class="content">
+        <div class="eyebrow">December 25 · a little something</div>
+        <h1>To someone<br /><em>special.</em></h1>
+        <p>i made a little something for you.</p>
+        <div
+          class="gift"
+          id="gift"
+          role="button"
+          aria-label="Open gift"
+          tabindex="0"
+        >
+          <div class="boxbody"></div>
+          <div class="lid"></div>
+          <div class="ribbon"></div>
+          <div class="bow"></div>
+        </div>
+        <button class="btn" id="unwrap">unwrap your gift</button>
+        <div class="line"></div>
+        <div class="tiny">a little christmas story, just for you ♡</div>
+      </div>
+    </section>
+    <section class="screen" id="s1">
+      <div class="content">
+        <div class="eyebrow">chapter one</div>
+        <h2>Well, hello there.</h2>
+        <div class="card center">
+          <p>merry christmas, yaya.</p>
+          <p>
+            i hope today is kind to you, and that somewhere in between all the
+            christmas things, you get a moment that's just yours.
+          </p>
+          <p>
+            there's no rush exploring this. i just wanted to make something that
+            feels a little like a gift, and a little like me.
+          </p>
+          <div class="script">so, let's turn the page...</div>
+        </div>
+      </div>
+    </section>
+    <section class="screen" id="s2">
+      <div class="content">
+        <div class="eyebrow">chapter two · little things</div>
+        <h2>Things I keep.</h2>
+        <p class="small">a few little things that somehow stayed with me</p>
+        <div class="scrap-grid">
+          <div class="scrap">
+            <h3>01. the yapping</h3>
+            <p>
+              the way a conversation can wander into the most unserious places,
+              and somehow that's one of my favorite things.
+            </p>
+          </div>
+          <div class="scrap">
+            <h3>02. the shy moments</h3>
+            <p>
+              those moments when you get shy, and i end up smiling at my screen
+              like an idiot.
+            </p>
+          </div>
+          <div class="scrap">
+            <h3>03. the little details</h3>
+            <p>
+              things you tell me, even the ones that probably don't seem like
+              much to you.
+            </p>
+          </div>
+          <div class="scrap">
+            <h3>04. your presence</h3>
+            <p>
+              somehow, you've become someone whose presence i genuinely enjoy
+              having in my days.
+            </p>
+          </div>
+        </div>
+        <p class="script">these are only a few of them.</p>
+      </div>
+    </section>
+    <section class="screen" id="s3">
+      <div class="content">
+        <div class="eyebrow">chapter three · a poem</div>
+        <h2>Somewhere, in the distance.</h2>
+        <div class="card center">
+          <div class="poem">
+            if distance had a softer name, perhaps it'd be the space between the
+            things i wish to do and the things i get to do today. i'd bring you
+            coffee on a quiet morning, walk beside you without a destination,
+            and ask if you'd like to stay a little longer. but for now, i find
+            you through a screen, through laughter, songs, and little
+            conversations, and somehow, even here, you've become a part of my
+            days that i'd like to keep.
+          </div>
+          <div class="line"></div>
+          <div class="script">a little poem, for you.</div>
+        </div>
+      </div>
+    </section>
+    <section class="screen" id="s4">
+      <div class="content">
+        <div class="eyebrow">chapter four · from me to you</div>
+        <h2>Something I wanted to tell you.</h2>
+        <div class="card center">
+          <div class="letter">
+            yayaa, i think i've been wanting to put some of these thoughts into
+            words for a while, and i figured christmas would be a nice little
+            excuse to do so. i know we haven't met each other in person yet, and
+            there's still a lot of things we haven't gotten to experience
+            together. sometimes, i wish things were a little different, where i
+            could take you somewhere, sit beside you, share a meal, or simply
+            spend an afternoon together without a screen between us. and
+            honestly, i wish i could give you some of those moments already. but
+            i don't want us to feel like there's nothing meaningful we can do in
+            the meantime. i still want to share moments with you, even if they
+            look a little different for now. we could have movie nights, play
+            games, make little virtual dates out of our evenings, listen to
+            music together, or just talk about the most random things
+            imaginable. maybe even do things we've never tried before, just for
+            the fun of it. i don't want everything to be about texting, either.
+            i'd like us to have things to look forward to, little experiences
+            that we can share, and memories that we can make even from where we
+            are right now. i know there's still so much we don't know about each
+            other, and i think that's part of what makes getting to know you
+            exciting. there's still so much room for us to learn, grow, and
+            discover, if we both want to. and i guess that's what i've been
+            hoping for. not something perfect, not something that has to happen
+            all at once, but something genuine that we can build together.
+            something that feels like us.
+          </div>
+          <div class="line"></div>
+          <div class="date">— mew</div>
+        </div>
+      </div>
+    </section>
+    <section class="screen" id="s5">
+      <div class="content">
+        <div class="eyebrow">chapter five · little dates</div>
+        <h2>Things we could do.</h2>
+        <p>tap a card. just a few ideas for the days ahead.</p>
+        <div class="cards">
+          <div class="idea">
+            <div class="emoji">🍿</div>
+            <h3>movie night</h3>
+            <p>you pick the movie, i'll bring my questionable commentary.</p>
+            <div class="reveal">
+              snacks on both sides of the screen. synchronized play. post-movie
+              yapping, mandatory (not really).
+            </div>
+          </div>
+          <div class="idea">
+            <div class="emoji">🎮</div>
+            <h3>game night</h3>
+            <p>competitive or cooperative, depending on how badly we behave.</p>
+            <div class="reveal">
+              a game we both know, or something new we can be terrible at
+              together.
+            </div>
+          </div>
+          <div class="idea">
+            <div class="emoji">☕</div>
+            <h3>coffee date</h3>
+            <p>make our own drinks and yap until we forget the time.</p>
+            <div class="reveal">
+              pick a drink, show each other the result, pretend we're at the
+              same little cafe.
+            </div>
+          </div>
+          <div class="idea">
+            <div class="emoji">🎧</div>
+            <h3>music exchange</h3>
+            <p>one song each, and we have to explain why we chose it.</p>
+            <div class="reveal">
+              a playlist that slowly becomes a tiny archive of us.
+            </div>
+          </div>
+          <div class="idea">
+            <div class="emoji">🎨</div>
+            <h3>little challenges</h3>
+            <p>drawing each other, quizzes, silly challenges, anything.</p>
+            <div class="reveal">
+              no talent required. in fact, questionable results are encouraged.
+            </div>
+          </div>
+          <div class="idea">
+            <div class="emoji">🌙</div>
+            <h3>do nothing</h3>
+            <p>sometimes we can just exist, and that's enough.</p>
+            <div class="reveal">
+              quiet company, doing our own things, checking in when we feel like
+              it.
+            </div>
+          </div>
+        </div>
+        <div class="script">not promises, just possibilities ♡</div>
+      </div>
+    </section>
+    <section class="screen" id="s6">
+      <div class="content">
+        <div class="eyebrow">chapter six · the soundtrack</div>
+        <h2>A song for this little moment.</h2>
+        <div class="player">
+          <div class="record"></div>
+          <h3>Get You</h3>
+          <p class="small">Daniel Caesar feat. Kali Uchis</p>
+          <p>
+            some songs just feel like a quiet kind of affection. this one made
+            me think of you.
+          </p>
+          <a
+            href="https://open.spotify.com/search/Daniel%20Caesar%20Get%20You%20Kali%20Uchis"
+            target="_blank"
+            rel="noopener"
+            class="btn secondary link-btn"
+            >listen to the song ↗</a
+          >
+        </div>
+        <p class="small">take your time here, if you'd like.</p>
+      </div>
+    </section>
+    <section class="screen" id="s7">
+      <div class="content">
+        <div class="last-intro" id="lastIntro">
+          <div>
+            <div class="last-title" data-i18n="one last thing">
+              one last thing
+            </div>
+            <div class="line"></div>
+          </div>
+        </div>
+        <div class="final-letter" id="finalLetter">
+          <div class="card center">
+            <p>
+              i know we haven't met in person yet, and i know there's still a
+              lot of things we have yet to experience together.
+            </p>
+            <p>
+              but getting to know you has become something i genuinely cherish,
+              and i don't think i want to keep this as just a friendship
+              anymore.
+            </p>
+            <p>
+              i want to get to know you more, make more memories with you, and
+              see where this could take us. not just through the conversations
+              we have, but through all the little things we could share along
+              the way.
+            </p>
+            <div class="final-question">
+              Yaya,<br />will you be my girlfriend?
+            </div>
+            <div class="line"></div>
+            <div class="script">be mine this christmas?</div>
+          </div>
+          <p class="footer-note tail">
+            whatever your answer, thank you for reading this little gift.
+          </p>
+          <p class="small tail">merry christmas</p>
+        </div>
+      </div>
+    </section>
+    <div class="idea-modal" id="ideaModal" aria-hidden="true">
+      <div class="idea-modal-card" role="dialog" aria-modal="true">
+        <div class="idea-modal-body"></div>
+        <button type="button" class="idea-back" id="ideaBack">← back</button>
+      </div>
+    </div>
+    <nav class="nav hidden" id="nav">
+      <button id="prev">← back</button
+      ><span class="dots" id="dots">●○○○○○○○</span
+      ><button id="next">next →</button>
+    </nav>
+    <script src="js/i18n.js"></script>
+    <script src="js/music.js"></script>
+    <script src="js/reveal.js"></script>
+    <script src="js/final.js"></script>
+    <script src="js/cards.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
