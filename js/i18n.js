@@ -1,4 +1,11 @@
 const translations = {
+  "hold on, one little thing": "bentar, ada satu hal kecil",
+  "this gift is best opened when christmas finally arrives.":
+    "kado ini paling pas dibuka pas natal akhirnya tiba.",
+  "it'll feel a lot more special that way. but if you really can't wait, i won't stop you.":
+    "rasanya bakal jauh lebih spesial kalau gitu. tapi kalau kamu beneran nggak sabar, aku nggak akan melarang.",
+  "okay, i'll wait": "oke, aku tunggu",
+  "open it anyway": "buka sekarang aja",
   "← back": "← kembali",
   "next →": "lanjut →",
   "start over ↺": "ulang dari awal ↺",
@@ -140,7 +147,7 @@ const poemEN = `if distance had a softer name,\nperhaps it'd be the space\nbetwe
 const letterEN = `yayaa,\n\ni think i've been wanting to put some of these thoughts into words for a while, and i figured christmas would be a nice little excuse to do so.\n\ni know we haven't met each other in person yet, and there's still a lot of things we haven't gotten to experience together. sometimes, i wish things were a little different, where i could take you somewhere, sit beside you, share a meal, or simply spend an afternoon together without a screen between us.\n\nand honestly, i wish i could give you some of those moments already.\n\nbut i don't want us to feel like there's nothing meaningful we can do in the meantime. i still want to share moments with you, even if they look a little different for now.\n\nwe could have movie nights, play games, make little virtual dates out of our evenings, listen to music together, or just talk about the most random things imaginable. maybe even do things we've never tried before, just for the fun of it.\n\ni don't want everything to be about texting, either. i'd like us to have things to look forward to, little experiences that we can share, and memories that we can make even from where we are right now.\n\ni know there's still so much we don't know about each other, and i think that's part of what makes getting to know you exciting. there's still so much room for us to learn, grow, and discover, if we both want to.\n\nand i guess that's what i've been hoping for. not something perfect, not something that has to happen all at once, but something genuine that we can build together.\n\nsomething that feels like us.`;
 let currentLang = "en";
 const SKIP_TRANSLATE =
-  ".lang-switch,.snow,.grain,.nav,.music-toggle,.record,.gift";
+  ".poem,.letter,.xmas-count,.lang-switch,.snow,.grain,.nav,.music-toggle,.record,.gift";
 const originalText = new WeakMap();
 const normText = (str) => str.replace(/\s+/g, " ").trim();
 /* label for strings that are set from JavaScript (nav buttons) */
@@ -175,6 +182,7 @@ function setLanguage(lang) {
       : orig;
   }
   updateNavLabels();
+  renderXmasCount();
   renderLongTexts(lang);
 }
 

@@ -68,6 +68,10 @@ button {
   padding: 42px 20px;
   position: relative;
 }
+/* leave room under the content for the floating nav bar */
+.screen:not(#s0) {
+  padding-bottom: 120px;
+}
 .screen.active {
   display: flex;
   animation: fade 0.8s ease;
@@ -298,25 +302,31 @@ p {
   background: #fffaf3;
   border: 1px solid #dfd4c2;
   border-radius: 14px;
-  padding: 18px;
+  padding: 18px 12px;
   cursor: pointer;
   transition: 0.25s;
+  /* only the emoji and title show on the card, centred; the rest is in the pop-up */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 132px;
 }
 .idea:hover {
   transform: translateY(-3px);
   box-shadow: 0 10px 24px #49352a12;
 }
 .idea .emoji {
-  font-size: 24px;
+  font-size: 30px;
 }
 .idea h3 {
   font-size: 21px;
-  margin: 10px 0;
+  margin: 10px 0 0;
   color: var(--red);
 }
 .idea p {
-  font-size: 13px;
-  margin: 0;
+  display: none;
 }
 .reveal {
   display: none;
@@ -966,4 +976,73 @@ p {
 }
 .idea-back:hover {
   background: #f3ebdc;
+}
+
+/* "wait for christmas" pop-up */
+.note-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(244, 238, 226, 0.45);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.3s ease,
+    visibility 0s linear 0.3s;
+}
+.note-modal.open {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.3s ease;
+}
+.note-card {
+  width: min(100%, 340px);
+  box-sizing: border-box;
+  background: #fffaf3;
+  border: 1px solid #dfd4c2;
+  border-radius: 20px;
+  padding: 30px 26px 24px;
+  text-align: center;
+  box-shadow: 0 30px 80px #49352a30;
+  transform: translateY(18px) scale(0.94);
+  transition: transform 0.4s cubic-bezier(0.2, 0.85, 0.25, 1);
+}
+.note-modal.open .note-card {
+  transform: none;
+}
+.note-card .emoji {
+  font-size: 40px;
+}
+.note-card h3 {
+  font-size: 26px;
+  margin: 10px 0 12px;
+  color: var(--red);
+}
+.note-card p {
+  font-size: 15px;
+  margin: 0 0 14px;
+}
+.xmas-count {
+  display: inline-block;
+  margin: 2px 0 14px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  border: 1px solid #dfd4c2;
+  background: #f6efe1;
+  color: #8a6a3a;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.note-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 6px;
 }

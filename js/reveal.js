@@ -367,6 +367,7 @@ function resetReveal() {
 }
 function openGift() {
   if (giftOpened) return;
+  if (needsChristmasNote()) return; // "better to wait for christmas" pop-up
   giftOpened = true;
   startMusic(); // must run inside the tap so the browser allows audio
   const g = document.getElementById("gift");
