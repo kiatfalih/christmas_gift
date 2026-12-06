@@ -22,3 +22,10 @@ function playFinal() {
     }, 3800),
   );
 }
+
+/* "reply to me" button: only shown when REPLY_URL is filled in (js/config.js) */
+const replyBtn = document.getElementById("replyBtn");
+if (REPLY_URL) {
+  replyBtn.href = REPLY_URL;
+  replyBtn.classList.remove("hidden");
+}

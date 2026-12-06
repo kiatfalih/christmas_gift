@@ -1,4 +1,5 @@
 const translations = {
+  "reply to me": "balas aku",
   "hold on, one little thing": "bentar, ada satu hal kecil",
   "this gift is best opened when christmas finally arrives.":
     "kado ini paling pas dibuka pas natal akhirnya tiba.",

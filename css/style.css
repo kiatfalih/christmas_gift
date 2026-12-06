@@ -379,7 +379,7 @@ p {
 .footer-note {
   font-family: "Caveat", cursive;
   font-size: 23px;
-  color: var(--gold);
+  color: #8a6a3a;
 }
 .nav {
   position: fixed;
@@ -1045,4 +1045,14 @@ p {
   flex-direction: column;
   gap: 10px;
   margin-top: 6px;
+}
+
+/* reply button under the final letter */
+.reply-btn {
+  display: inline-block;
+  margin-top: 20px;
+  text-decoration: none;
+}
+.final-letter.revealed .tail.reply-btn {
+  animation-delay: 12.4s;
 }
