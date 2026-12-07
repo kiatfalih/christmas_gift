@@ -64,6 +64,13 @@
         <button class="btn" id="unwrap">unwrap your gift</button>
         <div class="line"></div>
         <div class="tiny">a little christmas story, just for you ♡</div>
+        <button
+          type="button"
+          class="letters-shortcut hidden"
+          id="lettersShortcut"
+        >
+          ✉ open when… letters
+        </button>
       </div>
     </section>
     <section class="screen" id="s1">
@@ -266,16 +273,31 @@
             whatever your answer, thank you for reading this little gift.
           </p>
           <p class="small tail">merry christmas</p>
-          <a
-            class="btn reply-btn tail hidden"
-            id="replyBtn"
-            target="_blank"
-            rel="noopener"
-            >reply to me</a
-          >
+          <div class="final-actions tail">
+            <a
+              class="btn reply-btn hidden"
+              id="replyBtn"
+              target="_blank"
+              rel="noopener"
+              >reply to me</a
+            >
+            <button type="button" class="btn secondary" id="lettersBtn">
+              ✉ open when… letters
+            </button>
+          </div>
         </div>
       </div>
     </section>
+    <div class="letters-panel" id="lettersPanel" aria-hidden="true">
+      <div class="letters-inner">
+        <h2>open when…</h2>
+        <p class="hint">pick the one that fits how you feel right now.</p>
+        <div class="cards" id="lettersGrid"></div>
+        <button type="button" class="idea-back" id="lettersClose">
+          ← back
+        </button>
+      </div>
+    </div>
     <div class="note-modal" id="xmasNote" aria-hidden="true">
       <div class="note-card" role="dialog" aria-modal="true">
         <div class="emoji">🎄</div>
@@ -314,6 +336,7 @@
     <script src="js/final.js"></script>
     <script src="js/cards.js"></script>
     <script src="js/christmas-note.js"></script>
+    <script src="js/letters.js"></script>
     <script src="js/main.js"></script>
   </body>
 </html>

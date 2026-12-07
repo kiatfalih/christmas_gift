@@ -1050,9 +1050,83 @@ p {
 /* reply button under the final letter */
 .reply-btn {
   display: inline-block;
-  margin-top: 20px;
   text-decoration: none;
 }
-.final-letter.revealed .tail.reply-btn {
+.final-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+.final-letter.revealed .tail.final-actions {
   animation-delay: 12.4s;
+}
+
+/* open-when letters */
+.letters-panel {
+  position: fixed;
+  inset: 0;
+  z-index: 14;
+  overflow-y: auto;
+  padding: 70px 20px 60px;
+  background: rgba(214, 229, 236, 0.94);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.3s ease,
+    visibility 0s linear 0.3s;
+}
+.letters-panel.open {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.3s ease;
+}
+.letters-inner {
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: center;
+}
+.letters-inner h2 {
+  color: var(--red);
+  margin: 0 0 6px;
+}
+.letters-inner .hint {
+  margin: 0 0 8px;
+}
+.letter-card {
+  position: relative;
+}
+.letter-card.read::after {
+  content: "✓";
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  color: #8a6a3a;
+  font-size: 14px;
+}
+.idea-modal-card {
+  max-height: 86vh;
+  overflow-y: auto;
+}
+.idea-modal .reveal {
+  white-space: pre-line;
+}
+.idea-modal .reveal.letter-text {
+  text-align: left;
+  line-height: 1.75;
+}
+.letters-shortcut {
+  margin-top: 16px;
+  padding: 6px 10px;
+  background: none;
+  border: none;
+  color: var(--green);
+  font: inherit;
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
 }

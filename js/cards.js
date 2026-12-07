@@ -70,5 +70,8 @@ ideaModal.addEventListener("click", (e) => {
   if (e.target === ideaModal) closeIdea();
 });
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") closeIdea();
+  if (e.key === "Escape" && activeIdea) {
+    closeIdea();
+    e.stopImmediatePropagation(); // only close the card, not the panel behind it
+  }
 });

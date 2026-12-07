@@ -28,6 +28,7 @@ function show(n) {
   if (page === LAST_PAGE) playFinal();
   setMusicForPage(page);
   closeIdea(true);
+  closeLetters();
 
   screens.forEach((s, i) => s.classList.toggle("active", i === page));
   nav.classList.toggle("hidden", page === 0);

@@ -17,6 +17,7 @@ function playFinal() {
           document.getElementById("lastIntro").style.display = "none";
           document.getElementById("finalLetter").classList.add("revealed");
           window.scrollTo({ top: 0 });
+          markEndSeen();
         }, 900),
       );
     }, 3800),
