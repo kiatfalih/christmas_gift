@@ -29,6 +29,7 @@ function show(n) {
   setMusicForPage(page);
   closeIdea(true);
   closeLetters();
+  closeAdvent();
 
   screens.forEach((s, i) => s.classList.toggle("active", i === page));
   nav.classList.toggle("hidden", page === 0);

@@ -8,9 +8,8 @@ const xmasWaitBtn = document.getElementById("xmasWait");
 let xmasConfirmed = false;
 
 function daysToChristmas() {
-  const now = new Date();
-  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  const xmas = new Date(now.getFullYear(), 11, 25);
+  const today = getToday();
+  const xmas = new Date(today.getFullYear(), 11, 25);
   return Math.round((xmas - today) / 86400000);
 }
 

@@ -124,12 +124,12 @@ kalau soal kita, tanya aku aja. aku lebih milih denger langsung daripada kamu mi
     emoji: "🎧",
     title: { en: "open when you want a song", id: "buka pas kamu pengin lagu" },
     text: {
-      en: `here's the plan: put on "Get You" by Daniel Caesar and just let it play.
+      en: `here's the plan: put on "Nothing" by Bruno Major and just let it play.
 
 then send me the song you're listening to right now. i want to know what's in your head.
 
 (and no judgement if it's embarrassing. i have embarrassing songs too.)`,
-      id: `rencananya gini: puter "Get You" dari Daniel Caesar dan biarin aja kedengeran.
+      id: `rencananya gini: puter "Nothing" dari Bruno Major dan biarin aja kedengeran.
 
 terus kirim aku lagu yang lagi kamu dengerin sekarang. aku pengin tahu isi kepalamu.
 
@@ -164,6 +164,7 @@ function markEndSeen() {
     localStorage.setItem(SEEN_KEY, "1");
   } catch (e) {}
   refreshLettersShortcut();
+  refreshAdventShortcut();
 }
 function refreshLettersShortcut() {
   let seen = false;
@@ -208,6 +209,7 @@ function renderLetters() {
 }
 
 function openLetters() {
+  closeAdvent();
   renderLetters();
   lettersPanel.classList.add("open");
   lettersPanel.setAttribute("aria-hidden", "false");

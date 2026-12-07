@@ -1,4 +1,8 @@
 const translations = {
+  "a little something, every day": "satu hal kecil, tiap hari",
+  "25 dec – 1 jan. a new one opens each day.":
+    "25 des – 1 jan. tiap hari ada yang baru terbuka.",
+  "✨ daily gifts": "✨ hadiah harian",
   "open when…": "buka pas…",
   "pick the one that fits how you feel right now.":
     "pilih yang cocok sama perasaanmu sekarang.",
@@ -189,6 +193,7 @@ function setLanguage(lang) {
   updateNavLabels();
   renderXmasCount();
   renderLetters();
+  renderAdvent();
   renderLongTexts(lang);
 }
 

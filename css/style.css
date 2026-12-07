@@ -1130,3 +1130,90 @@ p {
   text-underline-offset: 4px;
   cursor: pointer;
 }
+
+/* daily gifts */
+.shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px 14px;
+}
+.letters-shortcut.has-new::after,
+.btn.has-new::after {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-left: 8px;
+  border-radius: 50%;
+  background: #c0555a;
+  vertical-align: middle;
+}
+.advent-msg {
+  min-height: 22px;
+  margin: 0 0 6px;
+  color: #8a6a3a;
+  font-size: 14px;
+}
+.advent-date {
+  margin-top: 6px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8a6a3a;
+}
+.advent-card.locked {
+  cursor: not-allowed;
+}
+.advent-card.locked:hover {
+  transform: none;
+  box-shadow: none;
+}
+.advent-card.locked .emoji,
+.advent-card.locked h3 {
+  filter: blur(3px);
+  opacity: 0.7;
+}
+.advent-card.locked::before {
+  content: "🔒";
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  font-size: 14px;
+}
+.advent-card.today {
+  border-color: #c9a36a;
+  box-shadow: 0 0 0 2px #e7c98f66;
+}
+.advent-card.new::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #c0555a;
+}
+.advent-card.nudge {
+  animation: nudge 0.4s ease;
+}
+@keyframes nudge {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}
+.idea-modal .advent-link {
+  display: inline-block;
+  margin-top: 12px;
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

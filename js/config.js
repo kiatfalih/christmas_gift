@@ -7,4 +7,16 @@
     Instagram: "https://ig.me/m/your_username"
     Email:     "mailto:you@example.com"
 */
-const REPLY_URL = "https://wa.me/6288211522098?text=" + encodeURIComponent("hi, i read ur gift 🎁");
+const REPLY_URL =
+  "https://wa.me/6288211522098?text=" +
+  encodeURIComponent("hi, i read ur gift 🎁");
+
+/* today's date, from her device. Add ?today=2026-12-27 to the address to test another day. */
+function getToday() {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(
+    new URLSearchParams(location.search).get("today") || "",
+  );
+  if (m) return new Date(+m[1], +m[2] - 1, +m[3]);
+  const n = new Date();
+  return new Date(n.getFullYear(), n.getMonth(), n.getDate());
+}

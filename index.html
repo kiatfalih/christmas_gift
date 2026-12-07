@@ -64,13 +64,22 @@
         <button class="btn" id="unwrap">unwrap your gift</button>
         <div class="line"></div>
         <div class="tiny">a little christmas story, just for you ♡</div>
-        <button
-          type="button"
-          class="letters-shortcut hidden"
-          id="lettersShortcut"
-        >
-          ✉ open when… letters
-        </button>
+        <div class="shortcuts">
+          <button
+            type="button"
+            class="letters-shortcut hidden"
+            id="lettersShortcut"
+          >
+            ✉ open when… letters
+          </button>
+          <button
+            type="button"
+            class="letters-shortcut hidden"
+            id="adventShortcut"
+          >
+            ✨ daily gifts
+          </button>
+        </div>
       </div>
     </section>
     <section class="screen" id="s1">
@@ -284,6 +293,9 @@
             <button type="button" class="btn secondary" id="lettersBtn">
               ✉ open when… letters
             </button>
+            <button type="button" class="btn secondary" id="adventBtn">
+              ✨ daily gifts
+            </button>
           </div>
         </div>
       </div>
@@ -296,6 +308,15 @@
         <button type="button" class="idea-back" id="lettersClose">
           ← back
         </button>
+      </div>
+    </div>
+    <div class="letters-panel" id="adventPanel" aria-hidden="true">
+      <div class="letters-inner">
+        <h2>a little something, every day</h2>
+        <p class="hint">25 dec – 1 jan. a new one opens each day.</p>
+        <p class="advent-msg" id="adventMsg"></p>
+        <div class="cards" id="adventGrid"></div>
+        <button type="button" class="idea-back" id="adventClose">← back</button>
       </div>
     </div>
     <div class="note-modal" id="xmasNote" aria-hidden="true">
@@ -337,6 +358,7 @@
     <script src="js/cards.js"></script>
     <script src="js/christmas-note.js"></script>
     <script src="js/letters.js"></script>
+    <script src="js/advent.js"></script>
     <script src="js/main.js"></script>
   </body>
 </html>
