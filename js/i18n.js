@@ -1,4 +1,17 @@
 const translations = {
+  "while you're here": "selagi di sini",
+  "a few little things to play with": "beberapa hal kecil buat dimainin",
+  "spin the wheel": "putar roda",
+  "a random question for you. answer one, or all.":
+    "satu pertanyaan acak buat kamu. jawab satu, atau semuanya.",
+  "this or that": "pilih salah satu",
+  "ten quick picks. let's see which team you're on.":
+    "sepuluh pilihan cepat. kita lihat kamu masuk tim yang mana.",
+  "scroll for more ↓": "geser ke bawah ↓",
+  "spin it, get a question, answer however you like.":
+    "putar, dapat pertanyaan, jawab sesukamu.",
+  "spin ↻": "putar ↻",
+  "pick the one that feels more like you.": "pilih yang lebih mirip kamu.",
   "a little something, every day": "satu hal kecil, tiap hari",
   "25 dec – 1 jan. a new one opens each day.":
     "25 des – 1 jan. tiap hari ada yang baru terbuka.",
@@ -156,7 +169,7 @@ const poemEN = `if distance had a softer name,\nperhaps it'd be the space\nbetwe
 const letterEN = `yayaa,\n\ni think i've been wanting to put some of these thoughts into words for a while, and i figured christmas would be a nice little excuse to do so.\n\ni know we haven't met each other in person yet, and there's still a lot of things we haven't gotten to experience together. sometimes, i wish things were a little different, where i could take you somewhere, sit beside you, share a meal, or simply spend an afternoon together without a screen between us.\n\nand honestly, i wish i could give you some of those moments already.\n\nbut i don't want us to feel like there's nothing meaningful we can do in the meantime. i still want to share moments with you, even if they look a little different for now.\n\nwe could have movie nights, play games, make little virtual dates out of our evenings, listen to music together, or just talk about the most random things imaginable. maybe even do things we've never tried before, just for the fun of it.\n\ni don't want everything to be about texting, either. i'd like us to have things to look forward to, little experiences that we can share, and memories that we can make even from where we are right now.\n\ni know there's still so much we don't know about each other, and i think that's part of what makes getting to know you exciting. there's still so much room for us to learn, grow, and discover, if we both want to.\n\nand i guess that's what i've been hoping for. not something perfect, not something that has to happen all at once, but something genuine that we can build together.\n\nsomething that feels like us.`;
 let currentLang = "en";
 const SKIP_TRANSLATE =
-  ".poem,.letter,.letter-card,.xmas-count,.lang-switch,.snow,.grain,.nav,.music-toggle,.record,.gift";
+  ".wheel-result,.quiz-stage,.hub-count,.poem,.letter,.letter-card,.xmas-count,.lang-switch,.snow,.grain,.nav,.music-toggle,.record,.gift";
 const originalText = new WeakMap();
 const normText = (str) => str.replace(/\s+/g, " ").trim();
 /* label for strings that are set from JavaScript (nav buttons) */
@@ -194,6 +207,9 @@ function setLanguage(lang) {
   renderXmasCount();
   renderLetters();
   renderAdvent();
+  renderHubCount();
+  renderWheelResult();
+  renderQuiz();
   renderLongTexts(lang);
 }
 

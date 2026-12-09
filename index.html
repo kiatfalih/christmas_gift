@@ -46,40 +46,58 @@
     </div>
     <section class="screen active" id="s0">
       <div class="content">
-        <div class="eyebrow">December 25 · a little something</div>
-        <h1>To someone<br /><em>special.</em></h1>
-        <p>i made a little something for you.</p>
-        <div
-          class="gift"
-          id="gift"
-          role="button"
-          aria-label="Open gift"
-          tabindex="0"
-        >
-          <div class="boxbody"></div>
-          <div class="lid"></div>
-          <div class="ribbon"></div>
-          <div class="bow"></div>
-        </div>
-        <button class="btn" id="unwrap">unwrap your gift</button>
-        <div class="line"></div>
-        <div class="tiny">a little christmas story, just for you ♡</div>
-        <div class="shortcuts">
-          <button
-            type="button"
-            class="letters-shortcut hidden"
-            id="lettersShortcut"
+        <div class="hero">
+          <div class="eyebrow">December 25 · a little something</div>
+          <h1>To someone<br /><em>special.</em></h1>
+          <p>i made a little something for you.</p>
+          <div
+            class="gift"
+            id="gift"
+            role="button"
+            aria-label="Open gift"
+            tabindex="0"
           >
-            ✉ open when… letters
-          </button>
-          <button
-            type="button"
-            class="letters-shortcut hidden"
-            id="adventShortcut"
-          >
-            ✨ daily gifts
+            <div class="boxbody"></div>
+            <div class="lid"></div>
+            <div class="ribbon"></div>
+            <div class="bow"></div>
+          </div>
+          <button class="btn" id="unwrap">unwrap your gift</button>
+          <div class="line"></div>
+          <div class="tiny">a little christmas story, just for you ♡</div>
+          <div class="shortcuts">
+            <button type="button" class="letters-shortcut" id="lettersShortcut">
+              ✉ open when… letters
+            </button>
+            <button type="button" class="letters-shortcut" id="adventShortcut">
+              ✨ daily gifts
+            </button>
+          </div>
+          <button type="button" class="scroll-hint" id="scrollHint">
+            scroll for more ↓
           </button>
         </div>
+        <section class="hub" id="hub">
+          <div class="eyebrow">while you're here</div>
+          <h2>a few little things to play with</h2>
+          <div class="hub-count" id="hubCount"></div>
+          <div class="hub-cards">
+            <button type="button" class="hub-card" id="wheelOpen">
+              <span class="emoji">🎡</span>
+              <h3>spin the wheel</h3>
+              <span class="sub"
+                >a random question for you. answer one, or all.</span
+              >
+            </button>
+            <button type="button" class="hub-card" id="quizOpen">
+              <span class="emoji">⚖️</span>
+              <h3>this or that</h3>
+              <span class="sub"
+                >ten quick picks. let's see which team you're on.</span
+              >
+            </button>
+          </div>
+        </section>
       </div>
     </section>
     <section class="screen" id="s1">
@@ -319,6 +337,27 @@
         <button type="button" class="idea-back" id="adventClose">← back</button>
       </div>
     </div>
+    <div class="letters-panel" id="wheelPanel" aria-hidden="true">
+      <div class="letters-inner">
+        <h2>spin the wheel</h2>
+        <p class="hint">spin it, get a question, answer however you like.</p>
+        <div class="wheel-wrap">
+          <div class="wheel-pointer">▼</div>
+          <svg class="wheel" id="wheelSvg" viewBox="-110 -110 220 220"></svg>
+        </div>
+        <button type="button" class="btn" id="wheelSpin">spin ↻</button>
+        <div class="wheel-result" id="wheelResult"></div>
+        <button type="button" class="idea-back" id="wheelClose">← back</button>
+      </div>
+    </div>
+    <div class="letters-panel" id="quizPanel" aria-hidden="true">
+      <div class="letters-inner">
+        <h2>this or that</h2>
+        <p class="hint">pick the one that feels more like you.</p>
+        <div class="quiz-stage" id="quizStage"></div>
+        <button type="button" class="idea-back" id="quizClose">← back</button>
+      </div>
+    </div>
     <div class="note-modal" id="xmasNote" aria-hidden="true">
       <div class="note-card" role="dialog" aria-modal="true">
         <div class="emoji">🎄</div>
@@ -359,6 +398,9 @@
     <script src="js/christmas-note.js"></script>
     <script src="js/letters.js"></script>
     <script src="js/advent.js"></script>
+    <script src="js/wheel.js"></script>
+    <script src="js/quiz.js"></script>
+    <script src="js/hub.js"></script>
     <script src="js/main.js"></script>
   </body>
 </html>

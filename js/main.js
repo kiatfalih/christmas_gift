@@ -30,6 +30,8 @@ function show(n) {
   closeIdea(true);
   closeLetters();
   closeAdvent();
+  closeWheel();
+  closeQuiz();
 
   screens.forEach((s, i) => s.classList.toggle("active", i === page));
   nav.classList.toggle("hidden", page === 0);

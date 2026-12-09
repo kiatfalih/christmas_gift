@@ -20,3 +20,16 @@ function getToday() {
   const n = new Date();
   return new Date(n.getFullYear(), n.getMonth(), n.getDate());
 }
+
+/* REPLY_URL with a different pre-filled message (used by the wheel and the quiz) */
+function replyLink(text) {
+  if (!REPLY_URL) return "";
+  try {
+    const u = new URL(REPLY_URL);
+    if (u.hostname === "wa.me") u.searchParams.set("text", text);
+    else if (u.protocol === "mailto:") u.searchParams.set("body", text);
+    return u.toString();
+  } catch (e) {
+    return REPLY_URL;
+  }
+}
